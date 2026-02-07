@@ -1,0 +1,373 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Day</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #8B0000 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .section {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .opening h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .opening .subtext {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #FFB6C1;
+            margin-bottom: 40px;
+        }
+
+        button {
+            background: linear-gradient(45deg, #8B0000, #DC143C);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            width: 80%;
+            max-width: 250px;
+            margin-top: 20px;
+        }
+
+        button:hover, button:active {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #FFB6C1;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .shayari1 .line, .shayari2 .line {
+            font-size: 1.1rem;
+            font-weight: 400;
+            color: #DC143C;
+            text-shadow: 0 0 15px rgba(220, 20, 60, 0.8);
+            margin-bottom: 15px;
+            opacity: 0;
+            animation: slideIn 1s ease-in-out forwards;
+        }
+
+        .shayari1 .line:nth-child(1) { animation-delay: 0.5s; }
+        .shayari1 .line:nth-child(2) { animation-delay: 1.5s; }
+        .shayari1 .line:nth-child(3) { animation-delay: 2.5s; }
+        .shayari1 .line:nth-child(4) { animation-delay: 3.5s; }
+
+        .shayari2 .line:nth-child(1) { animation-delay: 0.5s; }
+        .shayari2 .line:nth-child(2) { animation-delay: 1.5s; }
+        .shayari2 .line:nth-child(3) { animation-delay: 2.5s; }
+        .shayari2 .line:nth-child(4) { animation-delay: 3.5s; }
+        .shayari2 .line:nth-child(5) { animation-delay: 4.5s; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .words h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .words p {
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .interactive h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .interactive .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .interactive button {
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .final-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000 0%, #8B0000 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s ease;
+            z-index: 10;
+        }
+
+        .final-message.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .final-message p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-align: center;
+            color: #FFB6C1;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .closing p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .ending .highlight {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #DC143C;
+            text-shadow: 0 0 15px rgba(220, 20, 60, 0.8);
+            margin-bottom: 20px;
+        }
+
+        /* Media queries for larger screens */
+        @media (min-width: 768px) {
+            .opening h1 {
+                font-size: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .words h2 {
+                font-size: 2.5rem;
+            }
+
+            .interactive h2 {
+                font-size: 2.5rem;
+            }
+
+            .final-message p {
+                font-size: 2rem;
+            }
+
+            .ending .highlight {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Scene -->
+    <div class="section opening active">
+        <h1 id="opening-text">Hey…</h1>
+        <div class="subtext" id="subtext1" style="display: none;">Aaj Rose Day hai 🌹</div>
+        <div class="subtext" id="subtext2" style="display: none;">Aur ye thoda sa ek khaas man ke liye hai…</div>
+        <button id="continue-btn" style="display: none;">Tap to continue ❤️</button>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="section hero">
+        <h1>Happy Rose Day</h1>
+        <p>Kuch log phool paate hain,<br>kuch log phool ban jaate hain.</p>
+        <button id="hero-continue">Continue</button>
+    </div>
+
+    <!-- Shayari Section – Part 1 -->
+    <div class="section shayari1">
+        <div class="line">Phool dena aasaan hota hai,</div>
+        <div class="line">par phool jaisa hona mushkil.</div>
+        <div class="line">Tum wahi mushkil ho,</div>
+        <div class="line">jo har roz pasand aata hai.</div>
+        <button id="shayari1-continue">Continue</button>
+    </div>
+
+    <!-- Words Instead of Roses Section -->
+    <div class="section words">
+        <h2>Aaj phool nahi hai.</h2>
+        <p>Kyuki phool murjha jaate hain,<br>aur kuch log bas reh jaate hain.<br><br>Isliye aaj,<br>ek phool nahi —<br>ek ehsaas diya hai.</p>
+        <button id="words-continue">Continue</button>
+    </div>
+
+    <!-- Shayari Section – Part 2 -->
+    <div class="section shayari2">
+        <div class="line">Tumhari shanti me sukoon hai,</div>
+        <div class="line">tumhari khamoshi me himmat hai.</div>
+        <div class="line">Tum sirf ache nahi ho —</div>
+        <div class="line">tum kaafi ho.</div>
+        <button id="shayari2-continue">Continue</button>
+    </div>
+
+    <!-- Interactive Moment -->
+    <div class="section interactive">
+        <h2>Kya tum ye rose accept karoge?</h2>
+        <div class="buttons">
+            <button id="haan-btn">Haan</button>
+            <button id="hamesha-btn">Hamesha</button>
+        </div>
+    </div>
+
+    <!-- Final Shayari – Closing -->
+    <div class="section closing">
+        <p>Mohabbat sirf lafzon se nahi hoti,<br>par lafz kabhi kabhi dil tak pahunch jaate hain.<br><br>Aur aaj,<br>har lafz yahin rukta hai.</p>
+        <button id="closing-continue">Continue</button>
+    </div>
+
+    <!-- Ending Line -->
+    <div class="section ending">
+        <div class="highlight">Happy Rose Day ❤️</div>
+    </div>
+
+    <!-- Full-screen Message -->
+    <div class="final-message" id="final-message">
+        <p>Phir ye rose sirf tumhara hai 🌹<br>aaj bhi, kal bhi, hamesha bhi.</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const sections = document.querySelectorAll('.section');
+            const openingText = document.getElementById('opening-text');
+            const subtext1 = document.getElementById('subtext1');
+            const subtext2 = document.getElementById('subtext2');
+            const continueBtn = document.getElementById('continue-btn');
+            const heroContinue = document.getElementById('hero-continue');
+            const shayari1Continue = document.getElementById('shayari1-continue');
+            const wordsContinue = document.getElementById('words-continue');
+            const shayari2Continue = document.getElementById('shayari2-continue');
+            const closingContinue = document.getElementById('closing-continue');
+            const haanBtn = document.getElementById('haan-btn');
+            const hameshaBtn = document.getElementById('hamesha-btn');
+            const finalMessage = document.getElementById('final-message');
+
+            let currentSection = 0;
+
+            // Auto-play opening scene
+            setTimeout(() => {
+                openingText.style.display = 'none';
+                subtext1.style.display = 'block';
+            }, 1500);
+
+            setTimeout(() => {
+                subtext1.style.display = 'none';
+                subtext2.style.display = 'block';
+            }, 3000);
+
+            setTimeout(() => {
+                continueBtn.style.display = 'block';
+            }, 4500);
+
+            // Function to show next section
+            function showNextSection() {
+                sections[currentSection].classList.remove('active');
+                currentSection++;
+                if (currentSection < sections.length) {
+                    setTimeout(() => {
+                        sections[currentSection].classList.add('active');
+                    }, 500);
+                }
+            }
+
+            // Button event listeners for continuation
+            continueBtn.addEventListener('click', showNextSection);
+            heroContinue.addEventListener('click', showNextSection);
+            shayari1Continue.addEventListener('click', showNextSection);
+            wordsContinue.addEventListener('click', showNextSection);
+            shayari2Continue.addEventListener('click', showNextSection);
+            closingContinue.addEventListener('click', showNextSection);
+
+            // Interactive buttons for acceptance
+            function handleAcceptance() {
+                if (navigator.vibrate) {
+                    navigator.vibrate(200); // Soft vibration if supported
+                }
+                finalMessage.classList.add('active');
+                setTimeout(() => {
+                    finalMessage.classList.remove('active');
+                    showNextSection();
+                }, 3000);
+            }
+
+            haanBtn.addEventListener('click', handleAcceptance);
+            hameshaBtn.addEventListener('click', handleAcceptance);
+        });
+    </script>
+</body>
+</html>
+```
